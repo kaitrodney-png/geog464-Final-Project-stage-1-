@@ -6,6 +6,9 @@ const map = L.map('map', {
   preferCanvas: true, 
   zoomControl: false
 })
+// Remember which map view is currently active
+let currentViewBounds = null; 
+
 L.control.zoom({
     position: 'topright'
 }).addTo(map); 
@@ -136,6 +139,8 @@ selectedLayer.unbindPopup();
   overviewButton.style.display = 'block';
 
   // Zoom to the selected population
+  currentViewBounds = selectedLayer.getBounds(); 
+
   map.fitBounds(selectedLayer.getBounds(), {
     padding: [30, 30]
   });
@@ -501,8 +506,52 @@ Object.keys(linearLayers).forEach(function (className) {
 // Add the button to the map
 overviewControl.addTo(map);
 
+currentViewBounds = forestierLayer.getBounds(); 
+
 // Set the initial map view
 map.fitBounds(forestierLayer.getBounds());
+
+// Remember the previous map view
+let lastMapView = null;
+
+map.on('movestart', function () {
+
+    lastMapView = {
+        center: map.getCenter(),
+        zoom: map.getZoom()
+    };
+
+});
+
+// Create the recenter button
+const recenterControl = L.control({
+    position: 'topright'
+});
+
+recenterControl.onAdd = function () {
+
+    const button = L.DomUtil.create(
+        'button',
+        'recenter-button'
+    );
+
+    button.type = 'button';
+    button.innerHTML = '⌂';
+    button.title = 'Return to previous map view';
+
+    L.DomEvent.disableClickPropagation(button);
+
+   L.DomEvent.on(button, 'click', function () {
+    if (currentViewBounds) {
+        map.fitBounds(currentViewBounds, {
+            padding: [30, 30]
+        });
+    }
+});
+    return button;
+};
+
+recenterControl.addTo(map);
 
 }).catch(function (err) {
   console.error("GeoJSON loading failed:", err);

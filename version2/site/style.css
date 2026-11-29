@@ -250,3 +250,32 @@ nav a:hover {
 .leaflet-control-zoom-out {
     border-left: 1px solid #ccc !important;
 }
+
+
+/* Recenter map button */
+
+.recenter-button {
+    width: 34px;
+    height: 34px;
+    background-color: white;
+    border: 2px solid rgba(0,0,0,0.2);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 22px;
+    color: #263D32;
+}
+
+.recenter-button:hover {
+    background-color: #f0f0f0;
+}
+.recenter-button {
+    width: 34px;
+    height: 34px;
+    background: white;
+    border: 2px solid rgba(0,0,0,0.2);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 22px;
+    color: #263D32;
+    display: block;
+}
