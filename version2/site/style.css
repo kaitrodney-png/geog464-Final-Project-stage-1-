@@ -279,3 +279,36 @@ nav a:hover {
     color: #263D32;
     display: block;
 }
+/* Position zoom and recenter controls together */
+.leaflet-top.leaflet-right {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+/* Keep the layer toggles underneath the buttons */
+.leaflet-control-layers {
+    clear: both;
+}
+/* Position the recenter button beside the zoom controls */
+.leaflet-top.leaflet-right .leaflet-control:has(.recenter-button) {
+    position: absolute;
+    top: 0;
+    right: 70px;
+    margin: 0;
+}
+
+/* Keep the layer toggle underneath the top buttons */
+.leaflet-control-layers {
+    position: relative;
+    clear: both;
+    margin-top: 45px !important;
+}
+/* Keep the three map buttons together in one row */
+.custom-map-controls {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 5px;
+}

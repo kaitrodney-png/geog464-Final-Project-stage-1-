@@ -9,9 +9,6 @@ const map = L.map('map', {
 // Remember which map view is currently active
 let currentViewBounds = null; 
 
-L.control.zoom({
-    position: 'topright'
-}).addTo(map); 
 
 // Base map: OpenStreetMap. It needs the page served by Live Server, which is how
 // this lab opens it. A page opened by double-click gets "Access blocked" tiles.
@@ -492,6 +489,9 @@ Object.keys(linearLayers).forEach(function (className) {
     gaspesieLayer
   ]).getBounds();
 
+  // Update the recenter button's saved view
+  currentViewBounds = provinceBounds;
+
   // Zoom back out to the provincial overview
   map.fitBounds(provinceBounds, {
     padding: [30, 30]
@@ -523,35 +523,90 @@ map.on('movestart', function () {
 
 });
 
-// Create the recenter button
-const recenterControl = L.control({
+
+// Create one combined control for zoom and recenter buttons
+const mapControls = L.control({
     position: 'topright'
 });
 
-recenterControl.onAdd = function () {
+mapControls.onAdd = function () {
 
-    const button = L.DomUtil.create(
-        'button',
-        'recenter-button'
+    // Main container for all three buttons
+    const container = L.DomUtil.create('div', 'custom-map-controls');
+
+    // Create the zoom button group
+    const zoomContainer = L.DomUtil.create(
+        'div',
+        'leaflet-control-zoom leaflet-bar',
+        container
     );
 
-    button.type = 'button';
-    button.innerHTML = '⌂';
-    button.title = 'Return to previous map view';
+    // Zoom in button
+    const zoomIn = L.DomUtil.create(
+        'a',
+        'leaflet-control-zoom-in',
+        zoomContainer
+    );
 
-    L.DomEvent.disableClickPropagation(button);
+    zoomIn.href = '#';
+    zoomIn.innerHTML = '+';
+    zoomIn.title = 'Zoom in';
+    zoomIn.setAttribute('role', 'button');
+    zoomIn.setAttribute('aria-label', 'Zoom in');
 
-   L.DomEvent.on(button, 'click', function () {
-    if (currentViewBounds) {
-        map.fitBounds(currentViewBounds, {
-            padding: [30, 30]
-        });
-    }
-});
-    return button;
+    // Zoom out button
+    const zoomOut = L.DomUtil.create(
+        'a',
+        'leaflet-control-zoom-out',
+        zoomContainer
+    );
+
+    zoomOut.href = '#';
+    zoomOut.innerHTML = '−';
+    zoomOut.title = 'Zoom out';
+    zoomOut.setAttribute('role', 'button');
+    zoomOut.setAttribute('aria-label', 'Zoom out');
+
+    // Recenter button
+    const recenterButton = L.DomUtil.create(
+        'button',
+        'recenter-button',
+        container
+    );
+
+    recenterButton.type = 'button';
+    recenterButton.innerHTML = '⌂';
+    recenterButton.title = 'Return to current map view';
+
+    // Prevent map interactions when clicking the controls
+    L.DomEvent.disableClickPropagation(container);
+
+    // Zoom button actions
+    L.DomEvent.on(zoomIn, 'click', function (event) {
+        L.DomEvent.stop(event);
+        map.zoomIn();
+    });
+
+    L.DomEvent.on(zoomOut, 'click', function (event) {
+        L.DomEvent.stop(event);
+        map.zoomOut();
+    });
+
+    // Recenter button action
+    L.DomEvent.on(recenterButton, 'click', function () {
+        if (currentViewBounds) {
+            map.fitBounds(currentViewBounds, {
+                padding: [30, 30]
+            });
+        }
+    });
+
+    return container;
 };
 
-recenterControl.addTo(map);
+// Add the combined controls to the map
+mapControls.addTo(map);
+
 
 }).catch(function (err) {
   console.error("GeoJSON loading failed:", err);
