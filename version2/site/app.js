@@ -2,7 +2,13 @@
 // Lab 3. Parts 6 to 8 of the handout ask you to change the lines marked PART.
 
 // PART 7 will change this line. Leave it for now.
-const map = L.map('map', { preferCanvas: true })
+const map = L.map('map', { 
+  preferCanvas: true, 
+  zoomControl: false
+})
+L.control.zoom({
+    position: 'topright'
+}).addTo(map); 
 
 // Base map: OpenStreetMap. It needs the page served by Live Server, which is how
 // this lab opens it. A page opened by double-click gets "Access blocked" tiles.

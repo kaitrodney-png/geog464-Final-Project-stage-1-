@@ -226,3 +226,27 @@ nav a:hover {
 #populationInfoDetails {
   white-space: pre-line;
 }
+
+/* Display zoom buttons horizontally */
+.leaflet-control-zoom {
+    display: flex;
+    flex-direction: row;
+}
+
+/* Adjust button corners */
+.leaflet-control-zoom-in {
+    border-radius: 4px 0 0 4px !important;
+}
+
+.leaflet-control-zoom-out {
+    border-radius: 0 4px 4px 0 !important;
+}
+/* Add a dividing line between zoom buttons */
+.leaflet-control-zoom-in {
+    border-right: 1px solid #ccc !important;
+}
+
+/* Keep the buttons visually separate */
+.leaflet-control-zoom-out {
+    border-left: 1px solid #ccc !important;
+}
