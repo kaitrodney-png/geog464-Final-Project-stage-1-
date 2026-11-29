@@ -609,6 +609,6 @@ mapControls.addTo(map);
 
 
 }).catch(function (err) {
-  console.error("GeoJSON loading failed:", err);
-});
-
+  console.error(err);
+  document.getElementById('status').textContent = 'Error loading data. Please check file names and paths.';
+  });
