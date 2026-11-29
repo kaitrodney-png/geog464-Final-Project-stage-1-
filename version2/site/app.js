@@ -166,8 +166,8 @@ fetch(fireFile)
   layerControl.addOverlay(fireLayer, 'Fire disturbances');
 
   })
-  .catch(error => {
-    console.error("Error loading fire data:", error);
+  .catch(function (err) {
+    console.error("Error loading fire data:", err);
   });
 
   
