@@ -31,14 +31,14 @@ Curently my actually feature is not working and I need to fix it as it doenst lo
 ## Pre-flight report (Lab 7)
 | Check | Result | What I did |
 | --- | --- | --- |
-| 1. Cold start: There is a red line that shows the fire layer could not be loaded. this is a known problem still trying to fix 
-| 2. Read every label: None 
-| 3. Ask twice | ... | ... |
-| 4. The edge | ... | ... |
-| 5. The data does not come | ... | ... |
-| 6. On a phone (size view and my phone) | ... | ... |
-| 7. Mouse in my pocket | ... | ... |
-| 8. Accessibility audit | ... | ... | 
+| 1. Cold start: There is a red line that shows the fire layer could not be loaded. this is a known problem still trying to fix | Fixed by making the fire layer smaller and seperating it into individual layers as the file was too big
+| 2. Read every label| Everything works but some of the formatting needs to be cleaned up| no fix needed 
+| 3. Ask twice | The feature works okay, it resets itself when going back to the main page and funtions well| no fix needed|
+| 4. The edge | you get lost in the ocean or on the other side | added a recenter map button to try and make it more navigtable |
+| 5. The data does not come | When blocking nothing loads and no error messege is shown, and when | we wrote error messege to include what the issue is|
+| 6. On a phone (size view and my phone) | oh she is bad everything is overlapping and on top of each other, cant click anything in particular | too fix later|
+| 7. Mouse in my pocket | moves from thing to thing | no fix needed|
+| 8. Accessibility audit | gave me a good rating | no fixes needed but did highlight changes needed for speed| 
 
 
  ## A3 feature: Navigating the buffer and Natural disturbances 
@@ -67,6 +67,11 @@ Severity: 2
 My change: I will add pages that takes the main information off of the fist page and then puts it on the other pages to reduce the clutter as well as clean up some of the formating and kind of grammar. 
 Recheck: [the same task, given to someone new, with no help.
  Fixed means: they do it without hesitating at that spot]
+
+ Recheck result: 
+    Who: A friend who has been playing around in my website all along. 
+    what they did; They moved around the different tabs to navigate and looked at different things/ better /
+    Before: screenshots/before.png   After: screenshots/after.png
 
 
 ## AI DISCOURSE A2:

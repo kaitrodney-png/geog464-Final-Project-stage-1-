@@ -312,3 +312,11 @@ nav a:hover {
     align-items: flex-start;
     gap: 5px;
 }
+
+/* on a narrow screen the panel goes below the map instead of squeezing it to nothing. */
+@media (max-width: 700px) {
+main { flex-direction: column; height: auto; }
+#map { flex: none; height: 60vh; order: 1; }
+#panel { width: auto; order: 2; border-right: 0; border-top: 3px solid #DCBD23; }
+header p { font-size: 12px; }
+} 
