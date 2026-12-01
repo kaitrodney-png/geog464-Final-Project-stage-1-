@@ -32,10 +32,10 @@ const MEMORY = {
   collection: "points",              // shared route: the Firestore collection name
   // Shared route only: paste your Firebase web config here. Leave apiKey as PASTE for the personal route.
   firebaseConfig: {
-    apiKey: "PASTE",
-    authDomain: "PASTE.firebaseapp.com",
-    projectId: "PASTE",
-    appId: "PASTE"
+    apiKey: "AIzaSyC5sFjl8kbtChBZFBFruLRA2iw-aRj74_s",
+    authDomain: "caribou-distribution-in-quebec.firebaseapp.com",
+    projectId:  "caribou-distribution-in-quebec",
+    appId: "1:519983851095:web:fb0fbe768dd05091636512"
   }
 };
 // ===== END OF THE PART TO CHANGE =====
