@@ -320,3 +320,10 @@ main { flex-direction: column; height: auto; }
 #panel { width: auto; order: 2; border-right: 0; border-top: 3px solid #DCBD23; }
 header p { font-size: 12px; }
 } 
+/* Position the caribou memory panel halfway down the right side */
+.leaflet-top.leaflet-right .memory-panel {
+    position: absolute;
+    top: 30vh;
+    right: 10px;
+    transform: translateY(-50%);
+}
