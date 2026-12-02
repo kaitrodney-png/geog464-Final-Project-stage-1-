@@ -97,7 +97,11 @@ toggleButton.addEventListener('click', function () {
       return box;
     }
   });
-  const panel = new Panel({ position: MEMORY.position || "topright" }).addTo(map).getContainer();
+  
+  const panelControl = new Panel({ position: MEMORY.position || "topright" });
+  const panel = panelControl.onAdd(map);
+  document.getElementById("memory-panel-container").appendChild(panel);
+  
   const $ = (k) => panel.querySelector('[data-m="' + k + '"]');
   for (const c of Object.values(MEMORY.categories)) {
     const li = document.createElement("li");

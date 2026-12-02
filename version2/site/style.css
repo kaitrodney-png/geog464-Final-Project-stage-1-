@@ -293,15 +293,14 @@ nav a:hover {
     margin-top: 5px !important;
 }
 
-/* Keep the memory panel below the layer toggle */
-.leaflet-top.leaflet-right .leaflet-control:has(.memory-panel) {
-    clear: both;
-    margin-top: 5px;
-    position: relative;
-    top: auto;
-    right: auto;
-    transform: none;
-}
+/* Desktop Memory panel positioning */
+#memory-panel-container {
+  position: absolute;
+  top: 150px;
+  right: 35px;
+  z-index: 1000;
+  width: 230px;
+} 
 
 /* Read more introduction button */
 .read-more-button {
@@ -366,5 +365,19 @@ nav a:hover {
 
   .story.expanded .mobile-extra {
     display: block;
+  }
+  /* Memory panel underneath the map on mobile */
+  #memory-panel-container {
+    position: static;
+    top: auto;
+    right: auto;
+    width: 100%;
+    margin-top: 12px;
+    z-index: auto;
+  }
+  #memory-panel-container .memory-panel {
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box;
   }
 }

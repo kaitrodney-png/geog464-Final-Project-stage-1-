@@ -610,20 +610,6 @@ mapControls.onAdd = function () {
 // Add the combined controls to the map
 mapControls.addTo(map);
 
-// Expand and collapse the introduction on mobile
-const readMoreButton = document.getElementById('readMoreButton');
-const story = document.querySelector('.story');
-
-readMoreButton.addEventListener('click', function() {
-  story.classList.toggle('expanded');
-
-  if (story.classList.contains('expanded')) {
-    readMoreButton.textContent = 'Read less';
-  } else {
-    readMoreButton.textContent = 'Read more';
-  }
-});
-
 
 }).catch(function (err) {
   console.error(err);
