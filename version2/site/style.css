@@ -497,4 +497,12 @@ main {
     main {
         padding: 20px 16px;
     }
+    .citizen-section {
+    flex-direction: column;
+    align-items: stretch;
+    }
+
+  .citizen-image {
+    width: 100%;
+  }
 }
