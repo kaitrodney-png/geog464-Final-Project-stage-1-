@@ -559,3 +559,12 @@ main {
     }
 
 }
+#memory-panel-container {
+    position: relative;
+    z-index: 2000;
+    pointer-events: auto;
+}
+
+#memory-panel-container * {
+    pointer-events: auto;
+}

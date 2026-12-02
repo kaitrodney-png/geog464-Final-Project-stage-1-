@@ -79,18 +79,22 @@ function addMemory(map) {
   // Make the Contribute here tab open and close
 const toggleButton = box.querySelector('[data-m="toggle"]');
 const content = box.querySelector('[data-m="content"]');
+console.log("Toggle button found:", toggleButton);
 
-toggleButton.addEventListener('click', function () {
+toggleButton.addEventListener("click", function () {
 
-  const isOpen = !content.hidden;
+     console.log("TOGGLE CLICKED");
 
-  content.hidden = isOpen;
+    content.hidden = !content.hidden;
 
-  toggleButton.setAttribute('aria-expanded', String(!isOpen));
+    toggleButton.setAttribute(
+        "aria-expanded",
+        String(!content.hidden)
+    );
 
-  toggleButton.textContent = isOpen
-    ? '📍 Contribute here ▾'
-    : '📍 Contribute here ▴';
+    toggleButton.textContent = content.hidden
+        ? "📍 Contribute here ▾"
+        : "📍 Contribute here ▴";
 
 });
       L.DomEvent.disableClickPropagation(box);
