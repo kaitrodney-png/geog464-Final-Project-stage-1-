@@ -58,10 +58,41 @@ function addMemory(map) {
       const box = L.DomUtil.create("div", "memory-panel");
       box.style.cssText = "background:#fff;padding:8px 10px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.35);font:14px Arial,sans-serif;max-width:230px";
       box.innerHTML =
-        '<button type="button" data-m="add" style="width:100%;min-height:40px;font-weight:bold;cursor:pointer">Add a point</button>' +
-        '<div data-m="status" role="status" style="margin:6px 0">Loading...</div>' +
-        '<ul data-m="legend" style="list-style:none;margin:0 0 6px;padding:0"></ul>' +
-        '<button type="button" data-m="export" style="width:100%;cursor:pointer">Download points (GeoJSON)</button>';
+        '<button type="button" data-m="toggle" ' +
+  'aria-expanded="false" ' +
+  'style="width:100%;min-height:40px;font-weight:bold;cursor:pointer">' +
+  '📍 Contribute here ▾' +
+  '</button>' +
+
+  '<div data-m="content" hidden>' +
+    '<button type="button" data-m="add" ' +
+    'style="width:100%;min-height:40px;font-weight:bold;cursor:pointer;margin-top:8px">' +
+    'Add a point' +
+    '</button>' +
+
+    '<div data-m="status" role="status" style="margin:6px 0">Loading...</div>' +
+    '<ul data-m="legend" style="list-style:none;margin:0 0 6px;padding:0"></ul>' +
+    '<button type="button" data-m="export" style="width:100%;cursor:pointer">' +
+    'Download points (GeoJSON)' +
+    '</button>' +
+  '</div>';
+  // Make the Contribute here tab open and close
+const toggleButton = box.querySelector('[data-m="toggle"]');
+const content = box.querySelector('[data-m="content"]');
+
+toggleButton.addEventListener('click', function () {
+
+  const isOpen = !content.hidden;
+
+  content.hidden = isOpen;
+
+  toggleButton.setAttribute('aria-expanded', String(!isOpen));
+
+  toggleButton.textContent = isOpen
+    ? '📍 Contribute here ▾'
+    : '📍 Contribute here ▴';
+
+});
       L.DomEvent.disableClickPropagation(box);
       return box;
     }
