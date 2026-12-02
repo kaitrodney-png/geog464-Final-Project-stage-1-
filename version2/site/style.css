@@ -465,4 +465,8 @@ main {
     margin-top: 12px;
     z-index: 1;
   }
+  /* Mobile spacing */
+    main {
+        padding: 20px 16px;
+    }
 }

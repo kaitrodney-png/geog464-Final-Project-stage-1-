@@ -74,7 +74,7 @@ const linearColours = {
   "Unknown": "#777777"
 };
 
-// Create a separate Leaflet layer for each class
+// Create a separate Leaflet layer for each class This makes the main feature essentially caling in the indiviudual population with the extra layers that you can then turn on and off.
 const linearLayers = {};
 
 Object.keys(linearColours).forEach(function (className) {
