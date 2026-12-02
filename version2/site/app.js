@@ -362,6 +362,16 @@ console.log("Layer control created:", layerControl);
 const layerControlElement = layerControl.getContainer();
 const originalLayerControlParent = layerControlElement.parentNode;
 
+// Create a shared container for the desktop layer toggle and contribute panel
+const desktopControlContainer = document.createElement('div');
+desktopControlContainer.style.display = 'flex';
+desktopControlContainer.style.flexDirection = 'column';
+desktopControlContainer.style.alignItems = 'flex-end';
+
+originalLayerControlParent.appendChild(desktopControlContainer);
+originalLayerControlParent.appendChild(document.getElementById("memory-panel-container"));
+desktopControlContainer.appendChild(layerControlElement);
+
 // Move the existing layer control depending on screen size
 function positionLayerControl() {
 
@@ -375,6 +385,7 @@ function positionLayerControl() {
 
         // Restore its original position on desktop
         originalLayerControlParent.appendChild(layerControlElement);
+
 
     }
 }
