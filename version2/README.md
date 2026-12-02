@@ -73,6 +73,17 @@ Recheck: [the same task, given to someone new, with no help.
     what they did; They moved around the different tabs to navigate and looked at different things/ better /
     Before: screenshots/before.png   After: screenshots/after.png
 
+## What my map remembers 
+
+  What it remembers and why: My map remembers kind of observational data submited to the platform. A viewer is able to submit either a sighting of a caribou, a indicator that one has been in the area or if they notice any dead or hurt caribous. It remembers the date, a bit of notes if the viewer wants as well as the type of observation. This will be helpful for my reader as it allows for citizen science to take place and to help kind of wildlife management get real life data about the current caribou kind of behaviours. 
+
+  Where it is kept: The data is shared so it is uploaded to Firebase in my chosen region of Montreal. I will delete the data at the end of the 2026 year. 
+
+  How a reader clears it: A reader can clear it by deleting the point from the map, but they can only delete points that they have contributed on the same device. So if they contrivuted on their phone they can not delete it on their computer. 
+
+  Which file does the work: The memory.js file is the one that does all the work basically as it controls the physical feature on the map, as well as makes sure the contribution kind of follows the set guidelines. Like within the map boundaries for example. But firebase is kind of a very important side player as it is storing the actual points so others can see them.
+  
+  One thig I understand is that what memory.js does is it controls the physical like contribution feature on the map, but befoer it sends it to firebase it goes through a series of checks to make sure the data is presented as it is needed to be. If it is not then it will tell the user what the problem is to allow them to correct it. Then once all of this is okay it will send it over the firebase to store so other users can see it.
 
 ## AI DISCOURSE A2:
 
