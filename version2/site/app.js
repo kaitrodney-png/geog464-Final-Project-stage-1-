@@ -358,6 +358,33 @@ layerControl = L.control.layers({
 
 console.log("Layer control created:", layerControl);
 
+// Save the layer control's original desktop position
+const layerControlElement = layerControl.getContainer();
+const originalLayerControlParent = layerControlElement.parentNode;
+
+// Move the existing layer control depending on screen size
+function positionLayerControl() {
+
+    if (window.innerWidth <= 700) {
+
+        // Move it beside the legend on mobile
+        document.getElementById('mobile-layer-control')
+            .appendChild(layerControlElement);
+
+    } else {
+
+        // Restore its original position on desktop
+        originalLayerControlParent.appendChild(layerControlElement);
+
+    }
+}
+
+// Set the correct position when the page loads
+positionLayerControl();
+
+// Adjust if the screen is resized
+window.addEventListener('resize', positionLayerControl);
+
 const disturbanceLegend = L.control({
   position: 'bottomright'
 });

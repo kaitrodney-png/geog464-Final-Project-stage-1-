@@ -404,4 +404,38 @@ nav a:hover {
     width: 100%;
     box-sizing: border-box;
   }
+  #mobile-map-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    margin-top: 12px;
+    align-items: start;
+  }
+
+  #disturbance-legend-container,
+  #mobile-layer-control {
+    position: static;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #disturbance-legend-container .legend {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  #mobile-layer-control .leaflet-control-layers {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  #mobile-layer-control .leaflet-control-layers label {
+    margin-bottom: 3px;
+  }
+
+  #mobile-layer-control .leaflet-control-layers-list {
+    line-height: 1.3;
+  }
 }
