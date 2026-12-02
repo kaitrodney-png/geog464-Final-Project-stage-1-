@@ -96,6 +96,21 @@ Recheck: [the same task, given to someone new, with no help.
     I also used AI to help me create a legend that toggles. In the lab I added the legend there itself but then I had to use AI to help me learn how to do that. 
     Finally for my fix after the class where folks got to try my website, I used AI to help me fix my navigation problems. So i used it to learn how to add the other pages to my site to seperate the information that was actually way easier then I thought it was to do. I then used it to help me get the first page looking how I wanted it too, so I went back and forth being like but how do I overlay the story panel, how do I make my map take over the whole screen, how do I get my navigation bar at the top to stick when you scroll and then played around with things on my end to get where I wanted to be. 
     Something I have started doing lately which i have really enjoyed and found helpful. Is i take my code and the code co pilot is giving me to replace and then putting them both into chat gpt and asking it to explain to me the differences and the kind of reasoning behind things and this has really helped me understand what is actually happeing in the code. SO it gives me a more detailed comparasion then when I am just using copilot to explain it to me. I have also been using this breadkdown to kind of label and expalin key elements to myslef so that way when I want to fix it I can go back to it without the help of AI. 
+
+
+## Final Project information  
+  Purpose: The final purpose of the map is for kind of wildlife management to track the patterns, distributions and key impacts to the caribou populations in Quebec to be able to decide what dteps can be looked at moving foward.
+
+  How it works: It works both with existing data of the distributions and key disturbances along with contributed data by the public to document new sightings and evidence. The user is able to explore each identified heard in Quebec and look at the varrying factors that are impacting there key areas of distribution. They can engage with the public to see where they have been seen as well as contribute themselves to what is being presented.  
+  
+  Design decisions: There were several design descisons in this that were made for user navigation to be easeir, one is the fact that everything can be turned on and off to really be able to look at everything individually. I thought this would be really helpful to be able to get the full extent of the information. 
+  I also chose to keep the overview map as simple as posssible, this is for 2 reasons one the data was extremly large so loading it for the entire population in one go is not exactly realistic as well as I felt it created a lot of visual clutter on the map. 
+  I also tried to design the interface to be both helpful for professionals in the field and the public who want to contribute and take part in conservation efforts. I did this by adding other pages such as the Citizen science section, that gives more information 
+
+  Limitations: There were several limitations that I faced while creating this project, one was a lack of research to some of the Caribou subspecies. So for example gaspesie has no additional data. The other is I would of really liked the form to accept pictures but firebase needs a pay wall for that and I felt that a google form didnt present as clean. Lastly was because I was acesssing the data and the content revolving this data set so much, the Quebec government decided to update it for the first time in like 10 years. so for the past 2 weeks the data and all of its metadata on the website has not been acessiable. 
+
+  Ai discourse: My ai adventure for this project has been pretty large I will be honest. I used both co-pilot and Chat GPT intechangebily. I found copilot worked well for solving issues and giving me suggestions and helping me figure out how to fix things, but I had a harder time understading when it broke it down for me. I would then use Chat to break down all of the elements and explain it to me, so I understood what line was doing what. I will be honest I can not explain all that is happening in my code as there is a lot of it. When using AI to help me I would promt it like we discussed in class and then work with it until I got things I wanted. At first I explain the broad idea I had if it wasnt something we learnt in class and then I worked downwards from there. Often I would use it to kind of confirm if what I had done was correct so for example in my CSS I would change something in the styling and I wanted to confirm it lookec okay before looking at in on my tester site. I often accepted what it would say, as when you ask with smaller and more process demands I found you got better results for what you wanted, but there were times that I completly ignored it. For example when trying to fix some of my layout for mobile it was sending me in circles and just doing nonsense. So I ended up rejecting it all going back to an older version and working foward again. I would check the results in the end first on the live sever and then going back and kind of like disscussing what didnt feel right or where it needed to be and then kind of moving foward this way. 
+  
 ## Data information 
 
 **DATA SET 1**
@@ -130,15 +145,12 @@ Recheck: [the same task, given to someone new, with no help.
     **Link:**https://data-donnees.az.ec.gc.ca/data/species/developplans/anthropogenic-disturbance-footprint-within-boreal-caribou-ranges-across-canada-as-interpreted-from-2008-2010-Landsat-satellite-imagery-Updated-to-2012-range-boundaries)?lang=en  
     **Licence:**  Open Government Licence - Canada
     **Date Accessed:** NOV 3th 2026
-    **What was Changed:** I downloaded only the quebec content, then I broke it down into seperate layers which were each treated individually in all of them the majority of collumns were removed to simplify the data: 
+    **What was Changed:** I downloaded only the quebec content, then I broke it down into seperate layers which were each treated individually. Within all of them the majority of collumns were removed, as well as the buffer layer was ignored to simplify the data and the complexity of the map: 
 
         For the Quebec2020 data set I removed overlapping areas and boundaries within the other data sets that were within the other data sets, I also seperated the cutblocks data into its own file to make it more managable. 
             Original Quebec features: 22783
             Remaining Quebec features: 22777
             Area removed: 229306.68899456185
-
-        For the buffer area the overlapping areas were removed :
-
 
         For the Fire layer that was created, I removed the overlapping areas and boundaries from the other data sets:
             Original Fire features: 6
@@ -178,30 +190,9 @@ Git code to save it:
 to go back to the last version that worked 
 #git restore site/app.js 
 
-# Things I need to do 
-- Polish the information panel layout
-- Add protected areas
-- Make sure the disturbance layer controls work correctly
-- Load the 500m buffer only within the individiul view 
-- Load fire disturbances only within the individual view 
-- Load linear disturbances only within the individual view 
-- Make sure they all turn on and off 
-- Clean up the styling and like page in general 
-- Review the Conservation Actions page
-- review the Sources page
-- put a reset button on first page?
-- key info on first page 
-- explain the disturbance classes 
-- fix it on the phone cause shit is bad 
-- cuter return button
-- Test navigation and map functionality
-- find new work for popultion because that shit be confusing 
-- do something about Gaspesie as no inforamtion there 
-- move the zoom in and zoom out buttons, as well as add maybe a recenter option
-- add memory feature ---> adding Caribou sightings 
 
-
-# Things I wish to do 
+# Things I wish to do if I have time
 - find the population size information 
 - a scale of least to most vulnerable 
-- a percentance of how much of their habitat is affected and what the main causes are 
+- a percentance of how much of their habitat is affected and what the main causes are
+-  submition of pictures  
