@@ -336,7 +336,35 @@ main {
     margin-left: 25px;
 } 
 
+/*styling for image */
 
+.citizen-section {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.citizen-text {
+    flex: 1;
+}
+
+.citizen-image {
+    width: 40%;
+    margin: 0;
+}
+
+.citizen-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.citizen-image figcaption {
+    font-size: 13px;
+    color: #666;
+    margin-top: 6px;
+}
 
 /* MOBILE LAYOUT */
 @media (max-width: 700px) {
