@@ -366,6 +366,45 @@ main {
     margin-top: 6px;
 }
 
+/* Other signs of caribou presence */
+.sign-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.sign-text {
+    flex: 1;
+}
+
+.sign-text h3 {
+    margin: 0 0 8px 0;
+}
+
+.sign-text p {
+    margin: 0;
+}
+
+.sign-item figure {
+    width: 25%;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.sign-item figure img {
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.sign-item figcaption {
+    font-size: 13px;
+    color: #666;
+    margin-top: 6px;
+}
+
 /* MOBILE LAYOUT */
 @media (max-width: 700px) {
 
@@ -493,7 +532,7 @@ main {
     margin-top: 12px;
     z-index: 1;
   }
-  /* Mobile spacing */
+  /* Mobile spacing for image */
     main {
         padding: 20px 16px;
     }
