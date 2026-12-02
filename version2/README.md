@@ -1,6 +1,7 @@
 # GEOG 464 Final Project: Mammal Populations ans traffic distribution in Quebec 
 
 Link: https://kaitrodney-png.github.io/geog464-Final-Project-stage-1-/version2/site/ 
+repository link: https://github.com/kaitrodney-png/geog464-Final-Project-stage-1-/ 
 
 ## A1: Project desription 
     **Problem:** Identify potenital areeas of vulnerability amongst Caribou polulations in Quebec 
@@ -110,7 +111,7 @@ Recheck: [the same task, given to someone new, with no help.
   Limitations: There were several limitations that I faced while creating this project, one was a lack of research to some of the Caribou subspecies. So for example gaspesie has no additional data. The other is I would of really liked the form to accept pictures but firebase needs a pay wall for that and I felt that a google form didnt present as clean. Lastly was because I was acesssing the data and the content revolving this data set so much, the Quebec government decided to update it for the first time in like 10 years. so for the past 2 weeks the data and all of its metadata on the website has not been acessiable. 
 
   Ai discourse: My ai adventure for this project has been pretty large I will be honest. I used both co-pilot and Chat GPT intechangebily. I found copilot worked well for solving issues and giving me suggestions and helping me figure out how to fix things, but I had a harder time understading when it broke it down for me. I would then use Chat to break down all of the elements and explain it to me, so I understood what line was doing what. I will be honest I can not explain all that is happening in my code as there is a lot of it. When using AI to help me I would promt it like we discussed in class and then work with it until I got things I wanted. At first I explain the broad idea I had if it wasnt something we learnt in class and then I worked downwards from there. Often I would use it to kind of confirm if what I had done was correct so for example in my CSS I would change something in the styling and I wanted to confirm it lookec okay before looking at in on my tester site. I often accepted what it would say, as when you ask with smaller and more process demands I found you got better results for what you wanted, but there were times that I completly ignored it. For example when trying to fix some of my layout for mobile it was sending me in circles and just doing nonsense. So I ended up rejecting it all going back to an older version and working foward again. I would check the results in the end first on the live sever and then going back and kind of like disscussing what didnt feel right or where it needed to be and then kind of moving foward this way. 
-  
+
 ## Data information 
 
 **DATA SET 1**
