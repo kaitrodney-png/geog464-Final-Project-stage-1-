@@ -21,7 +21,7 @@ const MEMORY = {
   // What a reader can add. Colour plus words, never colour alone.
   categories: {
     seen:    { label: "I saw caribou here",       colour: "#1f77b4" },
-    suspected: { label: "I saw a indication of Caribou example: tracks, scat, or antlers",    colour: "#d95f02" },
+    suspected: { label: "I saw a indication of Caribou (tracks, scat, or antlers)",    colour: "#d95f02" },
     Warning:    { label: "A hurt or dead caribou",    colour: "#1b9e77" }
   },
   maxNote: 80,                       // characters
@@ -61,7 +61,7 @@ function addMemory(map) {
         '<button type="button" data-m="toggle" ' +
   'aria-expanded="false" ' +
   'style="width:100%;min-height:40px;font-weight:bold;cursor:pointer">' +
-  '📍 Contribute here ▾' +
+  '📍 Contribute here! ▾' +
   '</button>' +
 
   '<div data-m="content" hidden>' +
@@ -238,8 +238,12 @@ toggleButton.addEventListener('click', function () {
     const inp = document.createElement("input");
     inp.maxLength = MEMORY.maxNote; inp.placeholder = "Short note, no names"; inp.setAttribute("aria-label", "Short note");
     inp.style.cssText = "display:block;margin:6px 0;width:100%";
+    const date = document.createElement("input");
+    date.type = "date";
+    date.setAttribute("aria-label", "Date of observation");
+    date.style.cssText = "display:block;margin:6px 0;width:100%";
     const ok = document.createElement("button"); ok.type = "submit"; ok.textContent = "Save";
-    form.append(sel, inp, ok);
+    form.append(sel, date, inp, ok);
     form.addEventListener("submit", (ev) => { ev.preventDefault(); map.closePopup(); add(latlng.lat, latlng.lng, sel.value, inp.value); });
     L.popup().setLatLng(latlng).setContent(form).openOn(map);
     setTimeout(() => sel.focus(), 50);
