@@ -406,7 +406,8 @@ disturbanceLegend.onAdd = function () {
   return div;
 };
 
-disturbanceLegend.addTo(map);
+const legend = disturbanceLegend.onAdd(map);
+document.getElementById('disturbance-legend-container').appendChild(legend);
 
 // NEW: Create the Return to Québec Overview button
 const overviewControl = L.control({
