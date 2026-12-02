@@ -252,18 +252,7 @@ nav a:hover {
 }
 
 
-/* Recenter map button */
-
-.recenter-button {
-    width: 34px;
-    height: 34px;
-    background-color: white;
-    border: 2px solid rgba(0,0,0,0.2);
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 22px;
-    color: #263D32;
-}
+  /* Recenter map button */
 
 .recenter-button:hover {
     background-color: #f0f0f0;
@@ -279,37 +268,20 @@ nav a:hover {
     color: #263D32;
     display: block;
 }
-/* Position zoom and recenter controls together */
-.leaflet-top.leaflet-right {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 5px;
-}
 
-/* Keep the layer toggles underneath the buttons */
-.leaflet-control-layers {
-    clear: both;
-}
-/* Position the recenter button beside the zoom controls */
-.leaflet-top.leaflet-right .leaflet-control:has(.recenter-button) {
-    position: absolute;
-    top: 0;
-    right: 70px;
-    margin: 0;
-}
 
-/* Keep the layer toggle underneath the top buttons */
+/* Keep the layer toggle in the normal control stack */
 .leaflet-control-layers {
     position: relative;
     clear: both;
-    margin-top: 45px !important;
+    margin-top: 0 !important;
 }
+
 /* Keep the three map buttons together in one row */
 .custom-map-controls {
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
+    align-items: flex-end;
     gap: 5px;
 }
 
@@ -319,11 +291,33 @@ main { flex-direction: column; height: auto; }
 #map { flex: none; height: 60vh; order: 1; }
 #panel { width: auto; order: 2; border-right: 0; border-top: 3px solid #DCBD23; }
 header p { font-size: 12px; }
-} 
-/* Position the caribou memory panel halfway down the right side */
-.leaflet-top.leaflet-right .memory-panel {
-    position: absolute;
-    top: 30vh;
-    right: 10px;
-    transform: translateY(-50%);
+}
+
+/* Keep Leaflet's normal top-right control positioning */
+.leaflet-top.leaflet-right {
+    display: block;
+}
+
+/* Keep zoom and recenter buttons together horizontally */
+.custom-map-controls {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+/* Space the layer toggle below the map buttons */
+.leaflet-control-layers {
+    clear: both;
+    margin-top: 5px !important;
+}
+
+/* Keep the memory panel below the layer toggle */
+.leaflet-top.leaflet-right .leaflet-control:has(.memory-panel) {
+    clear: both;
+    margin-top: 5px;
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
 }
