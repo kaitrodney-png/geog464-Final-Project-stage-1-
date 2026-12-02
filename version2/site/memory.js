@@ -172,8 +172,12 @@ toggleButton.addEventListener('click', function () {
 
   // ---------- adding and removing ----------
   function inside(lat, lng) {
-    const b = MEMORY.bounds;
-    return !b || (lat >= b.south && lat <= b.north && lng >= b.west && lng <= b.east);
+     const b = window.caribouStudyBounds;
+
+     // If the study bounds are not available yet, don't allow the point
+    if (!b) return false;
+
+    return b.contains([lat, lng]);
   }
 
   async function add(lat, lng, cat, note) {

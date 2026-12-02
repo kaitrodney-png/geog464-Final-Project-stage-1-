@@ -489,6 +489,9 @@ Object.keys(linearLayers).forEach(function (className) {
     gaspesieLayer
   ]).getBounds();
 
+  // Make the study area bounds available to memory.js
+  window.caribouStudyBounds = provinceBounds; 
+
   // Update the recenter button's saved view
   currentViewBounds = provinceBounds;
 
